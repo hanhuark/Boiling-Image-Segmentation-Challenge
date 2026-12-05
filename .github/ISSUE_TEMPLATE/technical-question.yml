@@ -1,0 +1,16 @@
+name: Technical question
+description: Ask about the published metrics, data format, or software.
+body:
+  - type: markdown
+    attributes:
+      value: "Use this form for technical questions only. Registration, fees, awards, submission routing, and event procedures are handled by Ron, Mehdi, and the SHTC organizers. Do not post private images, labels, participant records, credentials, or entry packages."
+  - type: textarea
+    id: question
+    attributes:
+      label: Technical question
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Software/protocol version or commit
