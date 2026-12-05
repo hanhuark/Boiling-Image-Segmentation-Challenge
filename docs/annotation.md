@@ -15,7 +15,7 @@ This checklist is for image annotation and reference release QA.
    for ambiguous/unusable pixels. Do not use cluster merely because drawing
    individual resolvable objects takes longer.
 4. Form semantic foreground from the union of visible individual and cluster
-   regions. Every foreground pixel outside semantic uncertainty must be covered
+   regions. Every foreground pixel outside semantic uncertainty is covered
    by at least one of those labels. Review omissions and duplicate identities.
 5. Have a second person inspect every held-out image and overlay. Adjudicate
    inconsistent boundaries/identities and clipped objects with identical scored
@@ -33,5 +33,5 @@ This checklist is for image annotation and reference release QA.
 
 The holdout uses unpublished acquisitions from the same facilities as the
 published development material. This supports an unseen-acquisition evaluation
-within known facilities; it does not establish new-facility generalization.
+within known facilities. It provides no direct test of transfer to a new facility.
 The holdout is under preparation and is never stored in this public repository.

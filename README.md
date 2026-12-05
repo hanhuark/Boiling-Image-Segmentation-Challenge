@@ -2,7 +2,7 @@
 
 Student competition resources for automatic semantic and instance segmentation
 of pool-boiling and flow-boiling images across the available working fluids.
-Teams may enter either or both tracks; the tracks have separate technical
+Teams may enter either or both tracks. The tracks have separate technical
 rankings. Awards and event procedures are determined by the organizers.
 
 The public development foundation is
@@ -19,7 +19,7 @@ arrangements are handled by Ron, Mehdi, and the ASME SHTC organizers.
 
 Private qualification/final images and annotations are outside this repository.
 They will come from unpublished acquisitions at the same facilities as the
-development data. Complete recordings must stay in a single data partition.
+development data. Complete recordings stay in a single data partition.
 This tests unseen images within known imaging domains, not new-facility transfer.
 
 ## Technical documents
@@ -32,10 +32,13 @@ This tests unseen images within known imaging domains, not new-facility transfer
   and [metric implementation map](docs/metrics.md).
 - [Committee resource list](docs/committee_resources.md) of vision challenges
   and the Open Polymer Challenge.
+- [References and download links](docs/reference_downloads.md)
+  ([Word list](docs/reference_downloads.docx)).
+- [Equation-by-equation source review](docs/formula_review.md).
 
 Protocol: **BISC-1.0**, December 5, 2026. The held-out annotations and the
-harmonized real-data release still require the framework's release QA; the
-synthetic examples below do not replace that work.
+harmonized real-data release still need annotation and provenance checks.
+The synthetic examples below verify software behavior only.
 
 ## Quick start
 
@@ -50,21 +53,22 @@ python -m bis_challenge.cli score --reference outputs/demo/reference/reference.j
 ```
 
 The example is explicitly synthetic. A perfect example score verifies the
-interchange/scoring pipeline; it is not experimental boiling validation.
+file format and scoring software. It does not measure boiling accuracy.
 The Otsu/component starter is deliberately simple and does not separate touching
 bubbles. No trained boiling checkpoint or accuracy claim is included.
 
 ### Main scores
 
-- **Semantic:** equal-weight foreground IoU and boundary F; tolerance is
+- **Semantic:** equal-weight foreground IoU and boundary F. The tolerance is
   `ceil(0.005 * ROI diagonal)`, at least one native pixel. Area MAE/bias are
   separate diagnostics.
 - **Instance:** COCO-style mask AP at IoU 0.50:0.05:0.95, 101 recall levels and
   500 detections/image, pooled within each imaging domain. Counts refer only to
   resolvable objects. Unresolved clusters remain semantic foreground but are
   spatially ignored for individual-bubble scoring.
-- **Aggregation:** 50% pool and 50% flow; equal fluids and domains within each
-  mode. Image-level metrics first average frames within run and runs within
+- **Averaging:** 50% pool and 50% flow. Within a mode, fluids receive equal
+  weight, then domains within a fluid. Image-level metrics average frames
+  within recordings and recordings within
   domain. Instance AP is domain-pooled, not an average of per-run AP.
 
 The two tracks are reported separately. Administrative/oral assessment is not
@@ -73,7 +77,7 @@ computed by this scorer.
 ### Data separation
 
 The example creates sibling `inputs/` and `reference/` directories. A private
-inference runner must expose **only inputs**, never reference labels or their
+inference environment exposes **only inputs**, never reference labels or their
 parent bundle. Directory separation is not a sandbox: this kit scores files
 and does not execute or isolate untrusted entrant code.
 
