@@ -2,8 +2,8 @@
 
 Student competition resources for automatic semantic and instance segmentation
 of pool-boiling and flow-boiling images across the available working fluids.
-Teams may enter either or both tracks; the tracks have separate leaderboards
-and awards.
+Teams may enter either or both tracks; the tracks have separate technical
+rankings. Awards and event procedures are determined by the organizers.
 
 The public development foundation is
 [BoilingBench-CV](https://huggingface.co/datasets/UARK-NED3/BoilingBench-CV).
@@ -11,12 +11,74 @@ Its [Zenodo record](https://doi.org/10.5281/zenodo.22264378) provides the cited
 dataset identifier. Dataset files retain their own licenses and attributions.
 This repository does not redistribute the dataset or model checkpoints.
 
-## Status
+## Technical scope
 
-The organizer protocol and participant kit are being finalized. Registration
-is not open. Private qualification/final images and annotations are not part
-of this repository. The competition's session at SHTC 2027 requires organizer
-confirmation.
+This repository supplies technical definitions and software. Registration,
+submission routing, eligibility procedures, fees, awards, scheduling, and event
+arrangements are handled by Ron, Mehdi, and the ASME SHTC organizers.
+
+Private qualification/final images and annotations are outside this repository.
+They will come from unpublished acquisitions at the same facilities as the
+development data. Complete recordings must stay in a single data partition.
+This tests unseen images within known imaging domains, not new-facility transfer.
+
+## Technical documents
+
+- [Detailed framework, equations, and references](docs/technical_framework.md)
+  ([editable Word](docs/technical_framework.docx), [PDF](docs/technical_framework.pdf)).
+- [Brief competition statement](docs/brief_statement.md)
+  ([Word](docs/brief_statement.docx), [PDF](docs/brief_statement.pdf)).
+- [Annotation checklist](docs/annotation.md), [file contract](docs/interchange.md),
+  and [metric implementation map](docs/metrics.md).
+- [Committee resource list](docs/committee_resources.md) of vision challenges
+  and the Open Polymer Challenge.
+
+Protocol: **BISC-1.0**, December 5, 2026. The held-out annotations and the
+harmonized real-data release still require the framework's release QA; the
+synthetic examples below do not replace that work.
+
+## Quick start
+
+Python 3.10 or newer is required. A fresh virtual environment is recommended.
+
+```sh
+python -m pip install -e ".[dev]"
+python -m pytest
+python -m bis_challenge.cli make-demo --output outputs/demo
+python -m bis_challenge.cli predict --input outputs/demo/inputs/inputs.json --output outputs/predictions
+python -m bis_challenge.cli score --reference outputs/demo/reference/reference.json --predictions outputs/predictions/predictions.json --track both --output outputs/score.json
+```
+
+The example is explicitly synthetic. A perfect example score verifies the
+interchange/scoring pipeline; it is not experimental boiling validation.
+The Otsu/component starter is deliberately simple and does not separate touching
+bubbles. No trained boiling checkpoint or accuracy claim is included.
+
+### Main scores
+
+- **Semantic:** equal-weight foreground IoU and boundary F; tolerance is
+  `ceil(0.005 * ROI diagonal)`, at least one native pixel. Area MAE/bias are
+  separate diagnostics.
+- **Instance:** COCO-style mask AP at IoU 0.50:0.05:0.95, 101 recall levels and
+  500 detections/image, pooled within each imaging domain. Counts refer only to
+  resolvable objects. Unresolved clusters remain semantic foreground but are
+  spatially ignored for individual-bubble scoring.
+- **Aggregation:** 50% pool and 50% flow; equal fluids and domains within each
+  mode. Image-level metrics first average frames within run and runs within
+  domain. Instance AP is domain-pooled, not an average of per-run AP.
+
+The two tracks are reported separately. Administrative/oral assessment is not
+computed by this scorer.
+
+### Data separation
+
+The example creates sibling `inputs/` and `reference/` directories. A private
+inference runner must expose **only inputs**, never reference labels or their
+parent bundle. Directory separation is not a sandbox: this kit scores files
+and does not execute or isolate untrusted entrant code.
+
+Use `bisc --help` after installation for the same commands through the console
+entry point. Existing result directories/files are not silently overwritten.
 
 ## Repository scope
 
