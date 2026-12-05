@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boiling-image-segmentation-challenge"
+version = "0.1.0"
+description = "Reference scoring and participant starter for the Boiling Image Segmentation Challenge"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pillow==12.2.0",
+  "pycocotools==2.0.11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.0.3"]
+
+[project.scripts]
+bisc = "bis_challenge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
