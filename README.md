@@ -93,7 +93,7 @@ entry point. Existing result directories/files are not silently overwritten.
 
 ## Maintainer and licensing
 
-Maintainer: AI4Heat Working Group
+Maintainer: AI4HT Working Group
 
 Original source code and synthetic fixtures: [MIT](LICENSE).
 Documentation: [CC BY 4.0](LICENSE-DOCS.md).
